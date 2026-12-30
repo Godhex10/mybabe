@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Virtue</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Bodoni;font-weight:400 900;font-style:italic;src:url(fonts/bodoni.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Pinyon;src:url(fonts/pinyon.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Caveat;font-weight:400 700;src:url(fonts/caveat.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree.woff2) format('woff2');font-display:swap}
+:root{--cocoa:#24110b;--milk:#f6e2c6;--caramel:#e0a261;--red:#e03a50;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cocoa);color:var(--milk);color-scheme:dark;font:400 19px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:italic 500 clamp(39px,10.4vw,66px)/1.08 Bodoni,'Bodoni 72',Didot,Georgia,serif;margin:0 0 24px;text-wrap:balance}
+p{margin:0 0 1em;max-width:34ch}p:last-child{margin-bottom:0}
+.when{font:600 27px/1.15 Caveat,cursive;color:var(--caramel);margin-bottom:12px}
+#bg{position:fixed;inset:0;z-index:-1;background:var(--cocoa);transition:background-color 1.6s;overflow:hidden}
+#bg i{position:absolute;width:130vmax;height:130vmax;border-radius:50%;left:-60vmax;top:-60vmax;background:radial-gradient(closest-side,rgb(224 150 80/.34),transparent);animation:drift 19s ease-in-out infinite alternate}
+#bg i+i{left:auto;top:auto;right:-70vmax;bottom:-60vmax;background:radial-gradient(closest-side,rgb(200 50 70/.26),transparent);animation:drift 25s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(26vmax,20vmax) scale(1.15)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}main,.open{z-index:1}main{position:relative}
+.stop{position:relative;padding:clamp(90px,17vh,170px) max(7vw,24px);display:grid;gap:44px;justify-items:center}
+.stop>*{width:100%;max-width:440px}
+.w{display:inline-block;white-space:pre}
+.js .w{opacity:0;transform:translateY(.7em) rotate(4deg)}
+.js .in .w{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--n)*38ms)}
+.v{position:relative;margin:0;border:9px solid #fdf1de;border-bottom-width:46px;border-radius:5px;background:#fdf1de;max-width:320px;box-shadow:0 26px 60px rgb(10 3 0/.55);rotate:var(--r,-2deg)}
+.v video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#1b0d08}
+.v.sq{max-width:400px}.v.sq video{aspect-ratio:36/35}
+.v>button{position:absolute;inset:0 0 -46px;width:100%;border:0;background:none;cursor:pointer;padding:0;color:#4a2415;font:600 22px Caveat,cursive}
+.v span{position:absolute;left:4px;right:4px;bottom:9px}
+.js .v{opacity:0;translate:0 110px;transform:rotate(11deg) scale(.86)}
+.js .in .v,.js .v.in{opacity:1;translate:0;transform:none;transition:opacity .9s .15s,translate 1.3s .15s var(--ease),transform 1.3s .15s var(--ease)}
+.in .v,.v.in{animation:float 7s 1.6s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -13px;rotate:calc(var(--r,-2deg)*-.6)}}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pin{height:280vh}.pin>div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin svg.sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(min-width:860px){.stop.two{grid-template-columns:320px minmax(0,460px);justify-content:center;align-items:center;gap:90px}.stop.two.sqr{grid-template-columns:400px minmax(0,460px)}.stop.two.flip>.v{order:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .w,.js .v{opacity:1!important;transform:none!important;translate:0!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="bg"><i></i><i></i></div>
+
+<style>
+.open{position:relative;height:100vh;height:100svh;min-height:580px;overflow:hidden;background:#e8a566;color:#3b1a10}
+.open>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.open>div{position:relative;padding:8vh 24px 0;text-align:center}
+.open h1{font:400 clamp(104px,31vw,190px)/1 Pinyon,cursive;margin:0;padding:.06em .2em .1em}
+.js .open h1{clip-path:inset(-20% 100% -20% 0);animation:write 2.6s .5s cubic-bezier(.5,.1,.4,1) forwards}
+@keyframes write{to{clip-path:inset(-20% -10% -20% 0)}}
+.open p{margin:0 auto;max-width:24ch;font-size:20px;font-weight:500}.js .open p{opacity:0;animation:up 1.2s 2.7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
+.go{position:absolute;bottom:max(30px,5vh);left:50%;translate:-50% 0;border:0;background:var(--red);color:#fff;font:700 18px Figtree,sans-serif;padding:17px 32px;border-radius:99px;cursor:pointer;animation:beat 1.9s 3s infinite}
+@keyframes beat{0%,60%,100%{scale:1;box-shadow:0 0 0 0 rgb(224 58 80/.55)}15%{scale:1.07}30%{scale:1}45%{scale:1.05;box-shadow:0 0 0 20px rgb(224 58 80/0)}}
+.halo{animation:halo 5s ease-in-out infinite alternate;transform-origin:285px 395px}@keyframes halo{to{transform:scale(1.22);opacity:.5}}
+.cloud{animation:cloud 60s linear infinite}@keyframes cloud{from{transform:translateX(-500px)}to{transform:translateX(900px)}}
+.bird{animation:bird 26s linear infinite}@keyframes bird{from{transform:translate(-420px,40px)}to{transform:translate(820px,-90px)}}.bird path{animation:flap .7s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}@keyframes flap{to{transform:scaleY(.35)}}
+.palm{transform-origin:40px 560px;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
+.dash{animation:dash .9s linear infinite}@keyframes dash{to{stroke-dashoffset:-32}}
+#car{transform-origin:235px 676px;animation:drive 4.5s cubic-bezier(.2,.6,.3,1) both}@keyframes drive{from{transform:translate(82px,-196px) scale(.12)}60%{transform:translate(50px,-90px) scale(.5)}to{transform:none}}
+#car g{animation:bump .5s ease-in-out infinite alternate}@keyframes bump{to{transform:translateY(-2px)}}
+.leave #car{animation:leave 1.5s cubic-bezier(.6,0,.8,.4) forwards}@keyframes leave{to{transform:translate(-60px,260px) scale(2.6)}}
+@media(min-width:860px){.open>div{padding-top:3vh}}
+</style>
+<header class="open" id="open" data-fx="petals">
+<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#f6cf97"/><stop offset=".62" stop-color="#e99a63"/><stop offset=".8" stop-color="#cf5f52"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff0c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff0c4" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#sky)" d="M-1600 -500H2000V800H-1600z"/>
+<circle class="halo" cx="285" cy="395" r="180" fill="url(#glow)"/><circle cx="285" cy="395" r="60" fill="#fff0cd"/>
+<g class="cloud" fill="#fbe0b8" opacity=".6"><path d="M0 300q10-26 40-22q14-24 44-14q30-10 40 18q28 0 30 18z"/></g><g class="cloud" style="animation-delay:-32s;animation-duration:85s" fill="#fbe0b8" opacity=".45"><path d="M0 352q10-20 36-18q18-20 44-8q30-4 36 26z"/></g>
+<g class="bird" fill="none" stroke="#6a2f20" stroke-width="2.5" stroke-linecap="round"><path d="M0 330q8-9 14 0q6-9 14 0"/><path d="M38 346q6-7 11 0q5-7 11 0"/><path d="M50 322q6-7 11 0q5-7 11 0"/></g>
+<path fill="#c0703f" d="M-1600 440H-400Q-150 380 30 425T330 405T800 430H2000V800H-1600z"/>
+<path fill="#91462a" d="M-1600 490H-400Q-100 430 110 478T420 455T800 480H2000V800H-1600z"/>
+<path fill="#64301d" d="M-1600 560H-400Q-80 490 160 535T800 530H2000V800H-1600z"/>
+<path fill="#341a11" d="M318 466Q250 500 292 540T190 640Q110 700 60 800H380Q330 710 330 650T345 545T326 466z"/>
+<path class="dash" fill="none" stroke="#f6e2c6" stroke-width="4" stroke-dasharray="16 16" d="M322 472Q285 505 320 545T262 645Q230 710 218 800"/>
+<g class="palm" fill="#24110b"><path d="M40 560q4-60-3-104h7q8 46 6 104z"/><path d="M42 458q-36-24-54 6q28-14 54-6q-22-38 8-46q-4 24-8 46q14-42 44-26q-28 6-44 26q40-14 48 18q-22-16-48-18z"/></g>
+<g id="car"><g><ellipse cx="236" cy="676" rx="54" ry="8" fill="#150804"/><path fill="#e03a50" d="M186 664v-28q2-10 14-12l12-24q3-6 10-6h30q7 0 10 6l12 24q12 2 14 12v28z"/><path fill="#a51f33" d="M186 648h102v16H186z"/><path fill="#fbe3b8" d="M212 622l9-18h32l9 18z"/><circle cx="200" cy="640" r="14" fill="url(#glow)"/><circle cx="274" cy="640" r="14" fill="url(#glow)"/><circle cx="200" cy="640" r="6" fill="#fff8e4"/><circle cx="274" cy="640" r="6" fill="#fff8e4"/><path fill="#150804" d="M192 664h18v12h-18zM264 664h18v12h-18z"/></g></g>
+<path fill="#24110b" d="M-1600 740H-400Q-100 700 90 760T400 745T800 750H2000V800H-1600z"/>
+</svg>
+<div><h1>Virtue</h1><p>Come with me for a few minutes. I want to show you something.</p></div>
+<button class="go" id="go">Tap to begin</button>
+</header>
+
+<main>
+<style>.hand{font:600 34px/1.2 Caveat,cursive;color:var(--caramel)}.dms{display:grid;gap:12px;margin:0 0 34px}.bub{justify-self:start;background:var(--milk);color:#3b1a10;font-weight:600;padding:13px 21px;border-radius:24px 24px 24px 6px}.js .bub{opacity:0}.js .in .bub{animation:pop .6s calc(.5s + var(--i)*.75s) both cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.5)}to{opacity:1}}</style>
+<section class="stop" id="start" data-bg="#3a1a12" data-fx="motes"><div>
+<h2 data-w>You found me first.</h2>
+<p data-w>You sent the first DM. Let the record show.</p>
+<p data-w>And you always told me how handsome I look. I don't get compliments, so you may not have known what that was doing to me.</p>
+<p class="hand" data-w>I loved it, every time.</p></div></section>
+
+<style>
+.wait{height:360vh}.wait .sc .sun{transform:translate(calc(var(--p)*230px),calc((var(--p)*2 - 1)*(var(--p)*2 - 1)*120px))}
+.wait .late{opacity:calc(var(--p)*.9)}.mh{transform:rotate(calc(var(--p)*690deg));transform-origin:200px 330px}.hh{transform:rotate(calc(300deg + var(--p)*57.5deg));transform-origin:200px 330px}
+.cap{position:absolute;inset:0 24px auto;top:9vh;text-align:center;color:#3b1a10}.cap h2{margin:0 auto;max-width:12em}.cap .when{color:#8a2f28}
+.tick{position:absolute;left:0;right:0;top:9vh;text-align:center;opacity:0;padding:0 24px;color:#3b1a10}
+</style>
+<section class="pin wait" id="wait" data-bg="#5a2b1a" data-fx="none"><div>
+<svg class="sc" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path fill="#f3c489" d="M-1600 -600H2000V800H-1600z"/><path class="late" fill="#d9774f" d="M-1600 -600H2000V800H-1600z"/>
+<g class="sun"><circle cx="85" cy="290" r="120" fill="url(#glow)"/><circle cx="85" cy="290" r="30" fill="#fff3d6"/></g>
+<g><circle cx="200" cy="330" r="104" fill="#5a2b1a"/><circle cx="200" cy="330" r="92" fill="#fdf1de"/><g id="ticks" stroke="#5a2b1a" stroke-width="4" stroke-linecap="round"></g><path class="hh" stroke="#3b1a10" stroke-width="8" stroke-linecap="round" d="M200 330V284"/><path class="mh" stroke="#e03a50" stroke-width="5" stroke-linecap="round" d="M200 330V256"/><circle cx="200" cy="330" r="8" fill="#3b1a10"/></g>
+<path fill="#a65834" d="M-1600 560H-400Q-100 500 130 545T800 540H2000V800H-1600z"/><g class="palm" style="transform-origin:60px 640px" transform="translate(14 62) scale(1.05)" fill="#341a11"><path d="M40 560q4-60-3-104h7q8 46 6 104z"/><path d="M42 458q-36-24-54 6q28-14 54-6q-22-38 8-46q-4 24-8 46q14-42 44-26q-28 6-44 26q40-14 48 18q-22-16-48-18z"/></g>
+<path fill="#5a2b1a" d="M-1600 630H2000V800H-1600z"/><path stroke="#f6e2c6" stroke-width="4" stroke-dasharray="26 22" d="M-1600 722H2000"/>
+<g transform="translate(60 400)"><path fill="#e03a50" d="M120 270v-24q0-9 10-11l27-5 20-22q5-6 13-6h32q8 0 12 6l16 23q11 2 11 12v27z"/><path fill="#fbe3b8" d="M168 230l15-17q2-3 6-3h9v20zM204 230v-20h18q4 0 6 4l10 16z"/><path fill="#341a11" d="M212 230q-1-13 6-13t6 13z"/><circle cx="152" cy="271" r="14" fill="#150804"/><circle cx="232" cy="271" r="14" fill="#150804"/><circle cx="152" cy="271" r="6" fill="#e0a261"/><circle cx="232" cy="271" r="6" fill="#e0a261"/></g>
+</svg>
+<div class="tick"><p class="when" style="color:#8a2f28;max-width:none">November 8, 2025. Behind MFM Prayer City.</p><h2>I drove all the way from Ikorodu.</h2></div>
+<div class="tick"><h2>I waited.</h2></div><div class="tick"><h2>I waited some more.</h2></div><div class="tick"><h2>Almost two hours.</h2></div><div class="tick"><h2>And then you got into the car.</h2></div>
+</div></section>
+
+<style>
+.win{overflow:visible}.win::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgb(255 240 210/.28) 31% 40%,transparent 41% 47%,rgb(255 240 210/.18) 48% 52%,transparent 53%),linear-gradient(#6b4a3a,#2c1812);pointer-events:none;clip-path:inset(0)}
+.js .in .win::after,.js .win.in::after{animation:roll 3s 1.3s cubic-bezier(.5,0,.3,1) forwards}@keyframes roll{to{clip-path:inset(100% 0 0)}}
+</style>
+<section class="stop two" data-bg="#53281a" data-fx="motes"><figure class="v win" data-v="car" data-c="tap to hear you" data-t="Virtue in the car, smiling"></figure><div>
+<h2 data-w>There you were.</h2>
+<p data-w>First your eyes. Then your beautiful face. Then your height. You were so perfect.</p>
+<p data-w>You said sorry, and then you started laughing.</p>
+<p class="hand" data-w>Two hours, forgiven.</p></div></section>
+
+<style>
+.basket{max-width:340px;overflow:visible}.js .food{opacity:0}.js .in .food{animation:fall 1.2s calc(.4s + var(--i)*.28s) both cubic-bezier(.4,0,.7,1)}
+@keyframes fall{0%{opacity:0;transform:translateY(-420px) rotate(-120deg)}55%{opacity:1;transform:none}72%{transform:translateY(-26px) rotate(9deg)}86%{transform:none}93%{transform:translateY(-6px)}100%{opacity:1;transform:none}}
+.food{transform-box:fill-box;transform-origin:center}
+</style>
+<section class="stop" data-bg="#6b2f1c" data-fx="motes"><div>
+<h2 data-w>Who takes someone to buy foodstuffs on a first date?</h2>
+<p data-w>You tied a wrapper over your legs so they wouldn't stop us at Prayer City. Then you took me to the market. To buy foodstuffs, Virtue.</p></div>
+<svg class="basket" viewBox="0 0 340 250" role="img" aria-label="Foodstuffs dropping into a market basket"><ellipse cx="170" cy="236" rx="130" ry="10" fill="#150804" opacity=".4"/><path fill="#8d5a2e" d="M48 128h244v22H48z"/>
+<g class="food" style="--i:0"><path fill="#7a4526" d="M92 32q22-8 34 8l22 96q-6 16-28 14z"/><path fill="#95603a" d="M98 40q12-4 18 4l18 88q-6 4-10 2z"/></g>
+<g class="food" style="--i:1"><path fill="#f0b93a" d="M196 142q58-20 62-92q8-4 12 4q4 80-54 104z"/><path fill="#d2952a" d="M203 149q56-22 62-96l5 1q4 80-54 104z"/></g>
+<g class="food" style="--i:2"><circle cx="92" cy="122" r="27" fill="#e03a35"/><path fill="#ff7a62" d="M76 108q8-10 18-8q-12 4-14 14z"/><path fill="#4d7a35" d="M92 98l-13-5 11-3 3-10 5 10 11 1-10 7z"/></g>
+<g class="food" style="--i:3"><path fill="#a13b62" d="M190 78q32 14 30 42q-4 24-32 24t-32-24q0-28 34-42z"/><path fill="none" stroke="#cf7b9c" stroke-width="3" d="M190 82q-22 24-12 60M190 82q20 24 10 60"/></g>
+<g class="food" style="--i:4"><circle cx="142" cy="126" r="25" fill="#ea4a38"/><path fill="#ff8a70" d="M128 113q8-9 16-7q-11 4-12 12z"/><path fill="#4d7a35" d="M142 104l-12-5 10-3 3-9 5 9 10 1-9 7z"/></g>
+<g class="food" style="--i:5"><path fill="#d22b2b" d="M232 104q30 4 26 46q-20 6-34-14q-6-22 8-32z"/><path fill="none" stroke="#4d7a35" stroke-width="6" stroke-linecap="round" d="M234 105q-2-12 8-18"/></g>
+<path fill="#c08344" d="M36 138h268l-30 92q-3 8-12 8H78q-9 0-12-8z"/><path fill="none" stroke="#8d5a2e" stroke-width="5" d="M44 162h252M52 186h236M60 210h220M92 140l16 96M130 140l8 96M170 140v96M210 140l-8 96M248 140l-16 96"/><path fill="#dba05c" d="M30 130h280q6 0 6 7t-6 7H30q-6 0-6-7t6-7z"/></svg></section>
+
+<section class="stop two flip" data-bg="#6b2f1c" data-fx="motes"><figure class="v" style="--r:3deg" data-v="chicken" data-c="chicken republic, day one" data-t="The two of us at Chicken Republic"></figure><div>
+<h2 data-w>Then, Chicken Republic.</h2>
+<p data-w>You promised to pay me back for your food.</p>
+<p data-w>I am still waiting for that money. Remember this. We will come back to it.</p></div></section>
+
+<style>
+.dm{display:grid;margin:30px 0;min-height:112px}.dm>*{grid-area:1/1;align-self:start;justify-self:start}
+.dm i{display:flex;gap:7px;padding:22px 24px;background:var(--milk);border-radius:26px 26px 26px 6px}.dm u{width:10px;height:10px;border-radius:9px;background:#8a4a2a;animation:dot 1s infinite}.dm u:nth-child(2){animation-delay:.15s}.dm u:nth-child(3){animation-delay:.3s}@keyframes dot{50%{transform:translateY(-7px)}}
+.dm b{font:400 100px/1 Pinyon,cursive;color:#fff;background:var(--red);padding:6px 46px 14px 38px;border-radius:44px 44px 44px 8px;opacity:0}.dm.yes i{opacity:0;transition:.2s}.dm.yes b{opacity:1;animation:big 1s cubic-bezier(.3,1.7,.5,1)}@keyframes big{from{opacity:0;transform:scale(.2) rotate(-14deg)}}
+</style>
+<section class="stop" data-bg="#4a1420" data-fx="petals"><div>
+<p class="when" data-w>November 9, 2025. The very next day.</p>
+<h2 data-w>One day was all I needed.</h2>
+<p data-w>So I sent you a text, and I asked you.</p>
+<div class="dm" id="dm"><i aria-hidden="true"><u></u><u></u><u></u></i><b>Yes</b></div>
+<p data-w>Best reply I have ever received.</p></div></section>
+
+<style>
+.calls{height:340vh}.calls .dusk{opacity:calc(var(--p)*2.6 - .3)}.calls .nite{opacity:calc(var(--p)*3 - 1.2)}
+.calls .sn{transform:translateY(calc(var(--p)*760px))}.calls .mn{transform:translateY(calc((1 - var(--p))*620px))}
+.st{animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{to{opacity:.15}}
+.wire{animation:dash 1.1s linear infinite}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.2s ease-in-out infinite}@keyframes ring{0%,45%,100%{transform:none}5%,15%,25%,35%{transform:rotate(-9deg)}10%,20%,30%,40%{transform:rotate(9deg)}}
+.oncall{position:absolute;left:50%;bottom:max(18px,2.4vh);translate:-50% 0;display:flex;align-items:center;gap:11px;background:#fdf1de;color:#3b1a10;padding:9px 18px 9px 10px;border-radius:99px;white-space:nowrap;font-weight:700;font-size:16px;line-height:1.2;box-shadow:0 10px 26px rgb(10 3 0/.45)}.oncall svg{width:36px;height:36px;flex:none}.oncall time{display:block;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.calls .say1,.calls .say2{position:absolute;inset:5vh 24px auto;text-align:center}.calls h2{margin:0 auto 16px;max-width:10em}.calls p{margin:0 auto;max-width:27ch}.say1{color:#3b1a10}
+@media(min-width:860px){.calls .say1,.calls .say2{inset:6vh 24px auto}.calls h2{max-width:none;font-size:48px}.calls p{max-width:60ch}}
+</style>
+<section class="pin calls" id="calls" data-bg="#160a14" data-fx="none"><div>
+<svg class="sc" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#170b1d"/><stop offset="1" stop-color="#5c2433"/></linearGradient></defs>
+<path fill="#fbd9a2" d="M-1600 -600H2000V800H-1600z"/><path class="dusk" fill="#d8694e" d="M-1600 -600H2000V800H-1600z"/><g class="nite"><path fill="url(#nt)" d="M-1600 -600H2000V800H-1600z"/><g id="stars" fill="#fff3d6"></g></g>
+<g class="sn"><circle cx="200" cy="400" r="150" fill="url(#glow)"/><circle cx="200" cy="400" r="52" fill="#fff8e4"/></g>
+<g class="mn"><circle cx="200" cy="400" r="130" fill="url(#glow)" opacity=".35"/><path fill="#fdeac6" d="M212 348a54 54 0 1 0 42 74a46 46 0 0 1-42-74z"/></g>
+<path fill="#7b3d28" d="M-1600 640H-300Q-60 590 160 630T800 620H2000V800H-1600z"/><path fill="#341a11" d="M-1600 706H-300Q0 670 200 700T800 694H2000V800H-1600z"/>
+<g><path fill="#24110b" d="M40 700v-82l44-34 44 34v82z"/><path fill="#ffd489" d="M68 632h32v32H68z"/><path stroke="#24110b" stroke-width="3" d="M84 632v32M68 648h32"/><path fill="#24110b" d="M272 700v-82l44-34 44 34v82z"/><path fill="#ffd489" d="M300 632h32v32h-32z"/><path stroke="#24110b" stroke-width="3" d="M316 632v32M300 648h32"/></g>
+<g fill="#4a2415"><circle cx="80" cy="647" r="7"/><path d="M68 664q2-10 12-10t12 10z"/><circle cx="320" cy="647" r="7"/><path d="M308 664q2-10 12-10t12 10z"/></g><g fill="#e03a50"><rect x="87" y="641" width="4" height="10" rx="1.5"/><rect x="309" y="641" width="4" height="10" rx="1.5"/></g>
+<g class="ring"><rect x="70" y="536" width="28" height="46" rx="6" fill="#24110b"/><rect x="73" y="541" width="22" height="34" rx="2" fill="#ffe9c2"/><path fill="#e03a50" d="M84 566c-11-8-6-15 0-9c6-6 11 1 0 9z"/></g><g class="ring"><rect x="302" y="536" width="28" height="46" rx="6" fill="#24110b"/><rect x="305" y="541" width="22" height="34" rx="2" fill="#ffe9c2"/><path fill="#e03a50" d="M316 566c-11-8-6-15 0-9c6-6 11 1 0 9z"/></g>
+<path id="wire" class="wire" fill="none" stroke="#ffe9c2" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 14" d="M100 552Q200 440 300 552"/>
+<path fill="#e03a50" d="M0 7C-16-4-9-15 0-7C9-15 16-4 0 7z"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="M100 552Q200 440 300 552"/></path>
+</svg>
+<div class="say1"><h2>Every morning, before work, we called.</h2><p>Before the day could say anything to me, I had already heard your voice.</p></div>
+<div class="say2"><h2>Every night, before bed, we called again.</h2><p>However long the day was, your call was waiting at the end. It was the one thing I was excited for.</p></div>
+<div class="oncall"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#1f8f50"/><path fill="#fff" d="M12.6 9.2l3 .5 1.1 4-2 1.7q1.7 3.4 5 5l1.7-2 4 1.100.5 3q-.7 2.600-3.500 2.600-6-.4-10-4.500t-4.400-10q0-2.700 4.600-1.400z"/></svg><span>My babe<time id="talk">00:00</time></span></div>
+</div></section>
+
+<style>
+.ball{position:absolute!important;width:84px!important;bottom:-240px;left:var(--x);animation:rise var(--d) var(--l) linear infinite;z-index:0;opacity:.9}@keyframes rise{to{transform:translate(30px,calc(-100% - 1500px)) rotate(9deg)}}
+.stop.clip{overflow:hidden}.stop.clip>:not(.ball):not(.waves){position:relative;z-index:1}
+</style>
+<section class="stop two clip" data-bg="#6e1626" data-fx="petals" id="val"><figure class="v" data-v="abula" data-c="abula, not roses" data-t="The two of us on Valentine's Day"></figure><div>
+<p class="when" data-w>Valentine's Day, 2026</p>
+<h2 data-w>I was dead broke.</h2>
+<p data-w>I had just started working. I hadn't saved enough, on Valentine's Day of all days.</p>
+<p data-w>You covered everything. The amala. The burger, at Chicken Republic. Even my transport.</p>
+<p data-w>So about that money I said you owe me. My babe, you paid it back that day, with interest.</p>
+<p class="hand" data-w>I'm the one who owes you.</p></div></section>
+
+<section class="stop two flip" data-bg="#5a2b1a" data-fx="confetti" data-burst="1"><figure class="v" style="--r:2.5deg" data-v="six" data-c="six whole months" data-t="The two of us on our six month anniversary"></figure><div>
+<p class="when" data-w>Six months together</p>
+<h2 data-w>We clapped for ourselves.</h2>
+<p data-w>As we should. Six months before this, I was sitting in my car behind Prayer City, checking the time and hoping you would show up.</p>
+<p data-w>Then you did. And after that came the good morning calls, the good night calls, the amala, the dates, and you telling me I'm handsome until I started to believe it.</p>
+<p data-w>I used to think love had to be something big. You showed me it can be a phone call, a plate of food, and someone who always wants to be close to you.</p>
+<p data-w>If you had told me that day that I'd have to wait two more hours for you, I would have waited.</p>
+<p class="hand" data-w>I still would.</p></div></section>
+
+<style>.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px!important}.pair .v{border-width:6px;border-bottom-width:38px}.pair .v>button{inset:0 0 -38px;font-size:19px}.pair .v+.v{margin-top:46px;--r:3deg}</style>
+<section class="stop" data-bg="#2f3018" data-fx="motes"><div>
+<h2 data-w>I came to you straight from CDS.</h2>
+<p data-w>Still in my greens. We had about two hours in your house.</p>
+<p data-w>Once, I waited two hours for you. That day, two hours with you was not enough.</p></div>
+<div class="pair"><figure class="v" data-v="cds" data-c="you and me" data-t="The two of us outside by the wall"></figure><figure class="v" data-v="dance" data-c="our two hours" data-t="The two of us playing around indoors"></figure></div></section>
+
+<style>
+.pop{max-width:520px!important;overflow:visible}.flag{animation:flag 2.4s ease-in-out infinite alternate;transform-origin:0 50%;transform-box:fill-box}@keyframes flag{from{transform:skewY(-5deg)}to{transform:skewY(6deg) scaleX(.92)}}
+.js .toss{opacity:0}.js .in .toss{opacity:1;animation:toss 3.4s calc(.9s + var(--i)*.35s) infinite cubic-bezier(.3,.1,.4,1);transform-box:fill-box;transform-origin:center}@keyframes toss{0%,100%{transform:none}50%{transform:translateY(calc(-90px - var(--i)*26px)) rotate(200deg)}}
+.js .him{transform:translateX(-70px);opacity:0}.js .her{transform:translateX(130px);opacity:0}.js .in .him,.js .in .her{transform:none;opacity:1;transition:transform 1.7s .3s var(--ease),opacity .8s .3s}
+.sway2{transform-origin:260px 420px;animation:sw2 3.2s ease-in-out 2s infinite alternate}@keyframes sw2{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+</style>
+<section class="stop" data-bg="#3d3a1b" data-fx="green" data-burst="1"><div>
+<p class="when" data-w>The day I finished my NYSC</p>
+<h2 data-w>You came to my local government to celebrate with me.</h2></div>
+<svg class="pop" viewBox="0 0 520 440" role="img" aria-label="A drawing of the two of us celebrating outside the local government office">
+<circle cx="260" cy="200" r="230" fill="url(#glow)" opacity=".35"/>
+<path fill="#d9b483" d="M60 190h400v210H60z"/><path fill="#8a4a2a" d="M40 190l220-78 220 78z"/><path fill="#4a2415" d="M172 84h8v44h-8zM340 84h8v44h-8z"/><path fill="#f6e2c6" d="M136 58h248v38H136z"/><text x="260" y="84" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="19" fill="#4a2415">Local Government</text>
+<g fill="#6b3a22"><path d="M88 272h56v60H88zM376 272h56v60h-56zM222 268h76v132h-76z"/></g><g fill="#f6e2c6"><path d="M172 248h16v152h-16zM332 248h16v152h-16z"/></g>
+<path stroke="#f6e2c6" stroke-width="5" d="M474 400V70"/><g class="flag"><path fill="#17834b" d="M476 72h20v44h-20zM516 72h20v44h-20z"/><path fill="#fff" d="M496 72h20v44h-20z"/></g>
+<path fill="#5c5a2a" d="M-60 398h640v60H-60z"/><ellipse cx="258" cy="420" rx="110" ry="9" fill="#24110b" opacity=".45"/>
+<g class="sway2">
+<g class="him"><path fill="#7d8447" d="M190 330h64l2 82h-28l-6-52-6 52h-28z"/><path fill="#3b1a10" d="M184 408h32v14h-36zM226 408h32l4 14h-36z"/><path fill="#fff" d="M196 232h52v102h-52z"/><path fill="#8f9653" d="M186 236q10-12 24-12l4 112h-34zM258 236q-10-12-24-12l-2 112h34z"/><path fill="none" stroke="#8f9653" stroke-width="20" stroke-linecap="round" d="M190 244Q160 210 156 168"/><circle cx="155" cy="158" r="10" fill="#6b3b26"/><path fill="#6b3b26" d="M212 206h20v24h-20z"/><circle cx="222" cy="186" r="27" fill="#6b3b26"/><path fill="#1c0d08" d="M194 184q-6-34 28-36q34 2 28 36q-4-16-10-18h-36q-6 2-10 18z"/><path fill="#1c0d08" d="M196 190q4 30 26 30t26-30q-8 12-14 10q-12-6-24 0q-6 2-14-10z"/><path fill="none" stroke="#1c0d08" stroke-width="3" stroke-linecap="round" d="M207 184q5-5 9 0M228 184q5-5 9 0"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M215 203q7 6 14 0"/></g>
+<g class="her"><path fill="#5a2f1f" d="M286 372h12v40h-12zM308 372h12v40h-12z"/><path fill="#fff" d="M280 408h20v11h-22zM306 408h20l2 11h-22z"/><path fill="#e03a50" d="M280 246h46l22 136h-90z"/><path fill="none" stroke="#5a2f1f" stroke-width="13" stroke-linecap="round" d="M284 256Q262 270 244 262"/><path fill="none" stroke="#5a2f1f" stroke-width="13" stroke-linecap="round" d="M322 256Q352 226 352 184"/><path fill="#5a2f1f" d="M295 224h16v24h-16z"/><circle cx="303" cy="206" r="24" fill="#5a2f1f"/><path fill="#1c0d08" d="M278 206q-3-30 25-31t25 31q-8-17-25-18t-25 18z"/><circle cx="303" cy="168" r="14" fill="#1c0d08"/><path fill="none" stroke="#1c0d08" stroke-width="3" stroke-linecap="round" d="M290 205q4-5 8 0M308 205q4-5 8 0"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M296 217q7 6 14 0"/></g></g>
+<g fill="#8f9653"><g class="toss" style="--i:0"><path d="M134 140q2-22 22-22t22 22z"/><path fill="#6d7339" d="M124 138h64v7h-64z"/></g><g class="toss" style="--i:1"><path d="M96 180q2-18 18-18t18 18z"/><path fill="#6d7339" d="M88 178h52v6H88z"/></g><g class="toss" style="--i:2"><path d="M376 176q2-20 20-20t20 20z"/><path fill="#6d7339" d="M367 174h58v7h-58z"/></g></g>
+</svg>
+<div><p data-w>I don't have a picture of that day. I don't need one.</p><p class="hand" data-w>I remember who came for me.</p></div></section>
+
+<style>
+.waves{position:absolute!important;left:0;right:0;bottom:0;max-width:none!important;height:46%;overflow:hidden;z-index:0}.waves svg{position:absolute;left:0;width:200%;height:100%;animation:wave 11s linear infinite}.waves svg+svg{top:42px;animation-duration:7s;animation-direction:reverse}@keyframes wave{to{transform:translateX(-50%)}}
+</style>
+<section class="stop two sqr clip" data-bg="#0f3f4a" data-fx="bubbles"><div class="waves" aria-hidden="true"><svg viewBox="0 0 1600 400" preserveAspectRatio="none"><path fill="#1d7f8c" opacity=".5" d="M0 40q100-50 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V400H0z"/></svg><svg viewBox="0 0 1600 400" preserveAspectRatio="none"><path fill="#0d5f6e" opacity=".75" d="M0 40q100-44 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V400H0z"/></svg></div>
+<figure class="v sq" data-v="pool" data-c="still laughing" data-t="The two of us laughing on our pool date"></figure><div>
+<p class="when" data-w style="color:#ffd489">The pool, at the new hotel</p>
+<h2 data-w>You always knew where to go.</h2>
+<p data-w>A new hotel had just opened, and of course you knew about it.</p>
+<p data-w>I didn't know how to make the plans. If I'm honest, I didn't know how to have fun. So you chose the place, I took care of the bill, and I got to enjoy you having fun with me.</p>
+<p class="hand" data-w style="color:#ffd489">I miss you telling me where we're going next.</p></div></section>
+
+<style>
+.reel{padding:clamp(80px,14vh,130px) 0}.reel h2{padding:0 24px;text-align:center;margin-bottom:34px}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px calc(50vw - 140px) 34px;perspective:1000px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.row article{flex:0 0 280px;scroll-snap-align:center;transform:rotateY(var(--ry,0deg)) scale(var(--sc,1));opacity:var(--op,1)}.row .v{--r:0deg}.in .row .v{animation:none}.row p{margin:20px auto 0;text-align:center;font:600 25px/1.2 Caveat,cursive;max-width:22ch}
+.nav{display:flex;justify-content:center;gap:14px}.nav button{width:54px;height:54px;border-radius:54px;border:0;background:var(--milk);color:#3b1a10;font:700 22px Figtree,sans-serif;cursor:pointer}
+</style>
+<section class="reel" data-bg="#53281a" data-fx="petals"><h2 data-w>And all the days in between</h2>
+<div class="row" id="row" tabindex="0" aria-label="More memories, scroll sideways">
+<article><figure class="v" data-v="ball" data-c="my number one fan" data-t="The two of us on the day she watched me play basketball"></figure><p>You came to the park just to watch me play basketball.</p></article>
+<article><figure class="v" data-v="park" data-c="tap for sound" data-t="The two of us at the park"></figure><p>The park, with your arm around my neck.</p></article>
+<article><figure class="v" data-v="shades" data-c="just look at you" data-t="Virtue in red sunglasses"></figure><p>I don't have words for this one.</p></article>
+<article><figure class="v" data-v="dress" data-c="tap for sound" data-t="The two of us laughing"></figure><p>The two of us, with nowhere else to be.</p></article>
+</div><div class="nav"><button id="prev" aria-label="Previous memory">←</button><button id="next" aria-label="Next memory">→</button></div></section>
+
+<style>
+.cry{min-height:115vh;align-content:center}.pond{height:210px;position:relative}.pond b{position:absolute;left:50%;top:0;width:15px;height:15px;margin-left:-7px;border-radius:0 60% 60% 60%;background:#ffe9c2;rotate:45deg;animation:tear 3.4s cubic-bezier(.6,0,.9,.6) infinite}@keyframes tear{0%{translate:0 -30px;opacity:0}20%{opacity:1}48%{translate:0 150px;opacity:1}49%,100%{translate:0 150px;opacity:0}}
+.pond i{position:absolute;left:50%;top:158px;width:300px;height:60px;margin:-30px -150px;border:2px solid #ffd489;border-radius:50%;opacity:0;animation:rip 3.4s calc(1.6s + var(--i)*.3s) ease-out infinite}@keyframes rip{0%{transform:scale(.04);opacity:.95}70%,100%{transform:scale(1);opacity:0}}
+</style>
+<section class="stop cry" data-bg="#1d1226" data-fx="fire"><div>
+<h2 data-w>It might look like I don't like it when you cry.</h2>
+<p data-w>The truth is, when you cry to me, you are trusting me with you.</p>
+<p data-w>That means more to me than I have ever told you.</p></div>
+<div class="pond" aria-hidden="true"><b></b><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div></section>
+
+<style>
+.cling{height:330vh}.cling .t{position:absolute;inset:12vh 26px auto;text-align:center}.cling .t h2{margin:0 auto;max-width:11em}
+.orb{position:absolute;left:50%;top:60%;width:320px;height:320px;margin:-160px;border-radius:50%;background:radial-gradient(closest-side,#fff6dd 0 7%,rgb(255 205 130/.75) 12%,rgb(240 140 80/.25) 45%,transparent);transform:translateX(calc((1 - var(--k))*-38vw)) scale(calc(.75 + var(--k)*.5))}.orb+.orb{background:radial-gradient(closest-side,#fff1ee 0 7%,rgb(255 110 125/.75) 12%,rgb(224 58 80/.25) 45%,transparent);transform:translateX(calc((1 - var(--k))*38vw)) scale(calc(.75 + var(--k)*.5))}
+#cl{position:absolute;left:0;right:0;top:33%;text-align:center;font:400 clamp(92px,27vw,190px)/1 Pinyon,cursive;white-space:nowrap}
+</style>
+<section class="pin cling" id="cling" data-bg="#190a10" data-fx="fire"><div><div class="orb"></div><div class="orb"></div>
+<div class="t"><h2>You think if you cling to me too much, I will see you finish.</h2></div><div class="t"><h2>My babe, I have seen you.</h2></div><div class="t"><h2>And every time you hold on tighter, I love you more.</h2></div>
+<div id="cl">So cling.</div></div></section>
+
+<style>
+.letter{padding:16vh 16px;position:relative}
+.env{position:relative;width:min(84vw,380px);aspect-ratio:8/5;margin:0 auto;z-index:2;perspective:900px;cursor:pointer;border:0;padding:0;display:block;background:#c98d50;border-radius:8px;box-shadow:0 26px 60px rgb(10 3 0/.5);animation:nudge 3.5s ease-in-out infinite}@keyframes nudge{0%,80%,100%{rotate:0deg}85%{rotate:-2deg}92%{rotate:2deg}}
+.env::before{content:'';position:absolute;inset:0;background:#dba667;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:8px}
+.env em{position:absolute;inset:0 0 auto;height:62%;background:#b87a40;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s cubic-bezier(.5,0,.3,1)}
+.env b{position:absolute;left:50%;top:60%;width:74px;height:74px;margin:-37px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2596d,#b51f38);color:#ffe3d8;font:400 40px/72px Pinyon,cursive;box-shadow:0 5px 12px rgb(60 10 10/.5);transition:.5s}
+.env span{position:absolute;left:0;right:0;bottom:12px;color:#4a2415;font:700 24px Caveat,cursive;transition:.3s}
+.opened .env{animation:none}.opened .env em{transform:rotateX(180deg)}.opened .env b{scale:1.7;opacity:0}.opened .env span{opacity:0}
+.paper{background:#fdf1de;color:#3b1a10;max-width:600px;margin:-90px auto 0;padding:140px clamp(26px,7vw,60px) clamp(40px,8vw,64px);border-radius:6px;position:relative;box-shadow:0 26px 70px rgb(10 3 0/.5)}
+.js .paper{clip-path:inset(0 6% 100%);transform:translateY(-70px)}.js .opened .paper{clip-path:inset(0 -20% -20%);transform:none;transition:clip-path 2.4s .7s var(--ease),transform 2s .7s var(--ease)}
+.paper p{max-width:none;font:500 26px/1.45 Caveat,cursive}.js .paper .w{transform:none}.js .opened .paper .w{opacity:1;transition:opacity .5s calc(1.5s + var(--n)*48ms)}
+.sig{font:400 clamp(43px,12vw,66px)/1.05 Pinyon,cursive;color:#a51f33;margin:34px 0 14px}.js .sig,.js .paper li{opacity:0}.js .signed .sig{opacity:1;clip-path:inset(-20% 100% -20% 0);animation:write 2.4s cubic-bezier(.5,.1,.4,1) forwards}
+.paper ul{list-style:none;margin:0;padding:0}.paper li{font:700 27px/1.5 Caveat,cursive}.js .signed li{animation:aka .8s calc(1.7s + var(--i)*.8s) both cubic-bezier(.3,1.6,.5,1)}@keyframes aka{from{opacity:0;transform:translateX(-26px) rotate(-5deg)}to{opacity:1}}
+</style>
+<section class="letter" id="letter" data-bg="#4a1420" data-fx="petals"><button class="env" id="env" aria-label="Open the letter"><em></em><b>V</b><span>tap to open</span></button><div class="paper" id="paper">
+<p data-w>My babe,</p>
+<p data-w>I was scared you didn't love me anymore. Instead of telling you, I went quiet and pulled away. There was never anyone else. But I hurt you, and I judged your feelings before I understood them. I am sorry.</p>
+<p data-w>You said you want us to move forward. I heard you.</p>
+<p data-w>So this is not to drag us back. I just wanted us to remember who we are when we're good.</p>
+<p data-w>And from now on, when I'm scared, I will tell you. I won't disappear.</p>
+<div id="sign"><div class="sig">Prince Ugonnaya Ebere</div>
+<ul><li style="--i:1">AKA your sweet banger soup</li><li style="--i:2">AKA Dinmoma</li><li style="--i:3">AKA Megatron's Daddy</li><li style="--i:4">AKA your beautiful boy</li></ul></div>
+</div></section>
+
+<style>
+.end{position:relative;overflow:hidden;background:linear-gradient(#170b1d,#4d1d2b 75%);text-align:center;padding:17vh 20px 360px}.end>svg{position:absolute;left:0;bottom:0;width:100%;height:330px;overflow:visible}.end>*{position:relative}
+.end a{display:inline-block;margin:10px 0 18px;background:var(--red);color:#fff;font-weight:700;font-size:21px;text-decoration:none;padding:20px 38px;border-radius:99px;animation:beat 1.9s infinite;z-index:2}.end p{margin:0 auto}
+.hillA{animation:hill 34s linear infinite}.hillB{animation:hill 18s linear infinite}@keyframes hill{to{transform:translateX(-800px)}}.wheel{transform-box:fill-box;transform-origin:center;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.lane{animation:lane .7s linear infinite}@keyframes lane{to{stroke-dashoffset:42}}
+.shoot{animation:shoot 7s 2s infinite}@keyframes shoot{0%,88%{transform:translate(0,0);opacity:0}90%{opacity:1}100%{transform:translate(-330px,150px);opacity:0}}
+</style>
+<section class="end" data-bg="#170b1d" data-fx="fire"><svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g id="stars2" fill="#fff3d6"></g><path class="shoot" stroke="#fff3d6" stroke-width="2.5" stroke-linecap="round" d="M390 -300l46-21"/><circle cx="320" cy="50" r="90" fill="url(#glow)" opacity=".4"/><circle cx="320" cy="50" r="28" fill="#fdeac6"/>
+<path class="hillA" fill="#4a2028" d="M-1600 160q200-80 400 0t400 0 400 0 400 0 400 0 400 0 400 0 400 0V330H-1600z"/><path class="hillB" fill="#64301d" d="M-1600 212q100-50 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V330H-1600z"/><path fill="#24110b" d="M-1600 252H2000V330H-1600z"/><path class="lane" stroke="#f6e2c6" stroke-width="4" stroke-dasharray="22 20" d="M-1600 304H2000"/>
+<g style="animation:bump .35s ease-in-out infinite alternate"><path fill="#fbe3b8" opacity=".26" d="M262 236L460 206V286L262 250z"/><path fill="#e03a50" d="M140 260v-22q0-8 9-10l24-4 18-20q4-5 11-5h28q7 0 11 5l14 21q9 2 9 11v24z"/><path fill="#fbe3b8" d="M183 224l13-15q2-2 5-2h7v17zM214 224v-17h15q3 0 5 3l9 14z"/><path fill="#341a11" d="M218 224q-1-11 5-11t5 11zM195 224q-1-10 5-10t5 10z"/><circle cx="262" cy="240" r="4" fill="#fff3d6"/></g>
+<g class="wheel"><circle cx="168" cy="262" r="12" fill="#120807"/><path stroke="#e0a261" stroke-width="3" d="M168 255v14M161 262h14"/></g><g class="wheel"><circle cx="238" cy="262" r="12" fill="#120807"/><path stroke="#e0a261" stroke-width="3" d="M238 255v14M231 262h14"/></g></svg>
+<h2 data-w>Pick the place, my babe. I'm paying.</h2>
+<a id="wa" href="https://wa.me/?text=I%20have%20picked%20the%20place.%20Bring%20your%20wallet.">Tell me where</a><p class="hand">Even if it's Chicken Republic.</p></section>
+
+<style>
+.all{padding:90px max(18px,calc(50vw - 520px)) 120px}.all h2{text-align:center;margin-bottom:12px}.all>p{text-align:center;margin:0 auto 38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:20px 14px}.grid button{padding:7px 7px 0;border:0;border-radius:4px;cursor:pointer;background:#fdf1de;color:#4a2415;rotate:var(--r);transition:rotate .4s,scale .4s;box-shadow:0 14px 30px rgb(10 3 0/.45);display:block}.grid button:is(:hover,:focus-visible){rotate:0deg;scale:1.05}.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.grid span{display:grid;place-items:center;min-height:56px;font:700 20px/1.05 Caveat,cursive;padding:4px}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%}dialog[open]{display:grid;place-items:center}dialog::backdrop{background:rgb(20 9 5/.94)}dialog video{max-width:94vw;max-height:80vh;border-radius:10px;animation:up .6s}
+#shut{position:fixed;top:14px;right:14px;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--milk);color:#3b1a10;font:700 16px Figtree,sans-serif;cursor:pointer}
+#mus{position:fixed;right:14px;bottom:14px;z-index:6;width:50px;height:50px;border-radius:50px;border:0;background:rgb(36 17 11/.78);cursor:pointer;display:flex;gap:4px;align-items:center;justify-content:center}#mus[hidden]{display:none}#mus i{width:4px;height:20px;border-radius:4px;background:var(--milk);transform:scaleY(.25)}#mus.on i{animation:eq .7s calc(var(--i)*-.23s) infinite alternate}@keyframes eq{to{transform:scaleY(1)}}
+</style>
+<section class="all" data-bg="#2c1510" data-fx="motes"><h2 data-w>Every little moment</h2><p>The full videos, for when you want to stay a bit longer.</p><div class="grid" id="grid"></div></section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="mus" hidden aria-label="Music on or off" aria-pressed="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></button>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<dialog id="box" aria-label="Video"><video id="full" controls playsinline></video><button id="shut">Close</button></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,all$=s=>[...document.querySelectorAll(s)],R=(a,b)=>a+Math.random()*(b-a),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+/* words arrive one by one */
+let count=0;
+all$('[data-w]').forEach(e=>{const box=e.closest('.paper')||e.parentElement;if(box!==all$.last){all$.last=box;count=0}
+  e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span class="w" style="--n:${count++}">${w.replace(/&/g,'&amp;')}</span>`).join(' ')});
+/* clock, stars, balloons */
+$('ticks').innerHTML=Array.from({length:12},(_,i)=>`<path d="M200 246v${i%3?6:12}" transform="rotate(${i*30} 200 330)"/>`).join('');
+const star=(n,x0,x1,y0,y1)=>Array.from({length:n},()=>`<circle class="st" cx="${R(x0,x1)|0}" cy="${R(y0,y1)|0}" r="${R(.8,2.4).toFixed(1)}" style="animation-delay:-${R(0,4).toFixed(1)}s"/>`).join('');
+$('stars').innerHTML=star(90,-500,900,-120,560);$('stars2').innerHTML=star(60,-500,900,-460,90);
+$('val').insertAdjacentHTML('afterbegin',[4,24,58,82,42].map((x,i)=>`<svg class="ball" aria-hidden="true" viewBox="0 0 84 220" style="--x:${x}%;--d:${15+i*2.3}s;--l:-${i*4.1}s"><path fill="none" stroke="#f6e2c6" stroke-width="1.5" d="M42 98q-14 34 0 60t0 60"/><path fill="#e03a50" d="M42 2c26 0 38 20 38 42S58 90 42 96C26 90 4 66 4 44S16 2 42 2z"/><path fill="#ff8d99" d="M22 22q8-12 20-12q-14 8-16 22z"/><path fill="#a51f33" d="M36 94h12l3 8H33z"/></svg>`).join(''));
+/* videos */
+const clips=[];
+all$('.v').forEach(f=>{const n=f.dataset.v;
+  f.innerHTML=`<video muted loop playsinline preload="none" poster="v/${n}.jpg"></video><button aria-label="${f.dataset.t}. Tap for sound"><span>${f.dataset.c}</span></button>`;
+  const v=f.firstChild;v.muted=true;v.dataset.src=`v/${n}.mp4`;clips.push(v);const s=f.querySelector('span');
+  v.addEventListener('volumechange',()=>{s.textContent=v.muted?f.dataset.c:'sound is on';duck()});
+  f.querySelector('button').onclick=()=>{load(v);if(v.paused||v.muted){v.muted=false;clips.forEach(c=>{if(c!==v)c.muted=true});if(!v.paused)v.currentTime=0;v.play().catch(()=>{})}else v.muted=true}});
+function load(v){if(!v.src)v.src=v.dataset.src}
+const see=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!calm&&!$('box').open){load(v);v.play().catch(()=>{})}}else{v.pause();v.muted=true}}),{threshold:.4});clips.forEach(v=>see.observe(v));
+/* entrances */
+const come=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');come.unobserve(t)}),{rootMargin:'0px 0px -20% 0px'});
+all$('main .stop>*,.reel,.end,.all').forEach(e=>{if(!e.matches('.ball,.waves'))come.observe(e)});
+/* particles */
+const cv=$('fx'),c=cv.getContext('2d');let W,H,D,ps=[],mode='petals';
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}size();addEventListener('resize',size);
+const mote=(a)=>{const k=document.createElement('canvas');k.width=k.height=64;const g=k.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,248,225,1)');r.addColorStop(.2,a+'.8)');r.addColorStop(1,a+'0)');g.fillStyle=r;g.fillRect(0,0,64,64);return k},gold=mote('rgba(255,205,125,');
+const kinds={petals:20,motes:20,confetti:16,green:16,bubbles:20,fire:22,none:0},col={petals:['#e03a50','#f27a88','#b51f38','#f7b9a8'],confetti:['#e03a50','#e0a261','#f6e2c6','#f0b93a'],green:['#17834b','#ffffff','#8f9653','#f0b93a']};
+function born(k,top){const up=k==='bubbles'||k==='motes'||k==='fire';return{k,x:R(0,W),y:top?(up?H+20:-20):R(0,H),s:k==='petals'?R(7,13):k==='fire'?R(9,22):k==='motes'?R(6,18):R(5,9),vx:R(-.25,.25),vy:up?-R(.2,k==='bubbles'?1.3:.5):R(.5,1.25),a:R(0,6.3),va:R(-.03,.03),t:R(0,99),c:(col[k]||['#fff'])[Math.random()*4|0],o:0}}
+function burst(x,y,k,n=46){if(calm)return;for(let i=0;i<n;i++){const a=R(0,6.3),v=R(2,9);ps.push({...born(k),x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3.5,o:1,b:1,life:R(70,130)})}}
+function heart(s){c.beginPath();c.moveTo(0,s*.7);c.bezierCurveTo(-s*1.5,-s*.3,-s*.8,-s*1.3,0,-s*.5);c.bezierCurveTo(s*.8,-s*1.3,s*1.5,-s*.3,0,s*.7);c.fill()}
+function draw(p){c.save();c.translate(p.x,p.y);c.globalAlpha=p.o;
+  if(p.k==='motes'||p.k==='fire'){c.globalAlpha=p.o*(.35+.65*Math.abs(Math.sin(p.t*.022)));c.drawImage(gold,-p.s,-p.s,p.s*2,p.s*2)}
+  else if(p.k==='bubbles'){c.globalAlpha=p.o*.6;c.strokeStyle='#c9f3f2';c.lineWidth=1.5;c.beginPath();c.arc(0,0,p.s,0,6.3);c.stroke();c.beginPath();c.arc(-p.s*.3,-p.s*.3,p.s*.25,0,6.3);c.fillStyle='#fff';c.fill()}
+  else{c.fillStyle=p.c;c.rotate(p.a);if(p.k==='heart')heart(p.s);else if(p.k==='petals'){c.scale(1,.35+.65*Math.abs(Math.cos(p.t*.03)));c.beginPath();c.moveTo(0,-p.s);c.bezierCurveTo(p.s,-p.s*.7,p.s*.8,p.s*.8,0,p.s);c.bezierCurveTo(-p.s*.8,p.s*.8,-p.s,-p.s*.7,0,-p.s);c.fill()}else{c.scale(1,Math.cos(p.t*.08));c.fillRect(-p.s*.6,-p.s*.35,p.s*1.2,p.s*.7)}}
+  c.restore()}
+/* scroll-driven scenes */
+const secs=all$('[data-fx]'),pins=all$('.pin'),ticks=all$('.tick'),lines=all$('.cling .t'),s1=document.querySelector('.say1'),s2=document.querySelector('.say2');let cur,clung=0;
+const band=(p,a,b,f=.05)=>cl(Math.min((p-a)/f,(b-p)/f)),show=(e,o)=>{e.style.opacity=o;e.style.transform=`translateY(${(1-o)*22}px)`;e.style.visibility=o?'visible':'hidden'};
+function scene(){
+  const mid=H*.55;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid&&s!==cur){cur=s;mode=s.dataset.fx;$('bg').style.backgroundColor=s.dataset.bg||'#3a1a12';if(s.dataset.burst&&!s.done){s.done=1;setTimeout(()=>{burst(W*.2,H*.5,s.dataset.fx);burst(W*.8,H*.5,s.dataset.fx)},700)}}}
+  for(const s of pins){const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)continue;const p=cl(-r.top/(r.height-H));
+    if(s.id==='wait'){s.style.setProperty('--p',cl((p-.08)/.7));[[-1,.2],[.2,.4],[.4,.6],[.6,.8],[.8,2]].forEach(([a,b],i)=>show(ticks[i],band(p,a,b)))}
+    if(s.id==='calls'){s.style.setProperty('--p',cl((p-.12)/.6));show(s1,band(p,-1,.42));show(s2,band(p,.5,2))}
+    if(s.id==='cling'){const k=cl((p-.1)/.62);s.style.setProperty('--k',k);[[-1,.24],[.24,.44],[.44,.7]].forEach(([a,b],i)=>show(lines[i],band(p,a,b)));const q=cl((p-.72)/.14);$('cl').style.opacity=q;$('cl').style.letterSpacing=(1-q)*.5+'em';if(q>.9&&!clung){clung=1;burst(W/2,H*.6,'heart',60)}if(q<.1)clung=0}}
+  tilt()}
+const row=$('row');function tilt(){const m=innerWidth/2;for(const a of row.children){const r=a.offsetLeft+a.offsetWidth/2-row.scrollLeft-m-(row.offsetLeft||0),x=cl(r/320,-1.4,1.4);a.style.setProperty('--ry',-x*32+'deg');a.style.setProperty('--sc',1-Math.abs(x)*.14);a.style.setProperty('--op',1-Math.abs(x)*.4)}}
+function frame(){scene();const z=cur===$('open')||ps.some(p=>p.b)?5:0;if(z!==frame.z)cv.style.zIndex=frame.z=z;c.clearRect(0,0,W,H);
+  const want=kinds[mode]||0,live=ps.filter(p=>!p.b&&p.k===mode).length;if(live<want&&Math.random()<.25)ps.push(born(mode,live>want*.6));
+  ps=ps.filter(p=>{p.t++;p.a+=p.va;p.x+=p.vx+Math.sin(p.t*.018)*.45;p.y+=p.vy;
+    if(p.b){p.vx*=.97;p.vy=p.vy*.97+.09;p.life--;p.o=cl(p.life/35);if(p.life<=0)return false}
+    else{p.o=cl(p.o+(p.k===mode?.02:-.03));if(p.k!==mode&&p.o<=0)return false;if(p.y>H+30||p.y<-30)return false}
+    draw(p);return true});
+  requestAnimationFrame(frame)}
+if(calm){addEventListener('scroll',scene,{passive:true});scene()}else frame();
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,a,dialog'))burst(e.clientX,e.clientY,'heart',9)});
+col.heart=['#e03a50','#f27a88','#ffd489','#ff9aa5'];
+/* yes, the letter, the signature */
+const once=(e,f,o)=>{const x=new IntersectionObserver(es=>es.forEach(i=>{if(i.isIntersecting){x.disconnect();f()}}),o);x.observe(e)};
+once($('dm'),()=>setTimeout(()=>{$('dm').classList.add('yes');const r=$('dm').getBoundingClientRect();burst(r.left+110,r.top+50,'heart',55)},calm?0:2300),{threshold:1});
+const openIt=()=>{if($('letter').classList.contains('opened'))return;$('letter').classList.add('opened');const r=$('env').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.6,'petals',40);setTimeout(()=>once($('sign'),()=>$('sign').classList.add('signed'),{threshold:.25}),calm?0:3000)};
+$('env').onclick=openIt;once($('env'),()=>setTimeout(openIt,calm?0:900),{rootMargin:'0px 0px -50% 0px'});
+/* row, gallery */
+const step=d=>row.scrollBy({left:d*290,behavior:calm?'auto':'smooth'});$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);row.addEventListener('keydown',e=>{if(/Arrow(Left|Right)/.test(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+const list=[['car','The car, November 8'],['chicken','Chicken Republic, day one'],['abula',"Valentine's Day"],['six','Six months'],['cds','Straight from CDS'],['dance','Two hours in your house'],['pool1','The pool'],['pool2','Still laughing'],['park','The park'],['shades','Red hair, red glasses'],['ball','Basketball day'],['dress','Nowhere else to be']],box=$('box'),full=$('full');
+$('grid').innerHTML=list.map(([n,t],i)=>`<button data-n="${n}" style="--r:${[-2.5,1.8,-1.2,2.6][i%4]}deg"><img loading="lazy" src="v/f-${n}.jpg" alt=""><span>${t}</span></button>`).join('');
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;clips.forEach(v=>{v.pause();v.muted=true});full.src=`v/f-${b.dataset.n}.mp4`;box.showModal();duck();full.play().catch(()=>{})};
+$('shut').onclick=()=>box.close();box.addEventListener('close',()=>{full.pause();full.removeAttribute('src');full.load();duck()});box.onclick=e=>{if(e.target===box)box.close()};
+let sec=0;setInterval(()=>{const b=$('calls').getBoundingClientRect();if(b.top<H&&b.bottom>0){sec++;$('talk').textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}},1000);
+/* music */
+const song=$('song');let on=false,fade;
+function duck(){const play=on&&!document.hidden&&!box.open&&!clips.some(v=>!v.muted);clearInterval(fade);
+  if(play&&song.paused){try{song.volume=0}catch{}song.play().catch(()=>{})}
+  fade=setInterval(()=>{const to=play?.75:0,v=song.volume+Math.sign(to-song.volume)*.05;song.volume=cl(v);if(Math.abs(to-song.volume)<.05){song.volume=to;clearInterval(fade);if(!play)song.pause()}},45);
+  if(!play)setTimeout(()=>{if(!on||document.hidden||box.open||clips.some(v=>!v.muted))song.pause()},900)}
+function music(v){on=v;$('mus').classList.toggle('on',v);$('mus').setAttribute('aria-pressed',v);duck()}
+$('mus').onclick=()=>music(!on);document.addEventListener('visibilitychange',duck);
+$('go').onclick=e=>{music(true);$('mus').hidden=false;burst(e.clientX||W/2,e.clientY||H*.9,'heart',40);$('open').classList.add('leave');setTimeout(()=>$('start').scrollIntoView({behavior:calm?'auto':'smooth'}),calm?0:1100);setTimeout(()=>$('open').classList.remove('leave'),4500)};
+once($('start'),()=>$('mus').hidden=false,{});
+}
+</script>
+</body>
+</html>
