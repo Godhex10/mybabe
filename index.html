@@ -65,7 +65,7 @@ p{margin:0 0 1em;max-width:34ch}p:last-child{margin-bottom:0}
 #car{transform-origin:235px 676px;animation:drive 4.5s cubic-bezier(.2,.6,.3,1) both}@keyframes drive{from{transform:translate(82px,-196px) scale(.12)}60%{transform:translate(50px,-90px) scale(.5)}to{transform:none}}
 #car g{animation:bump .5s ease-in-out infinite alternate}@keyframes bump{to{transform:translateY(-2px)}}
 .leave #car{animation:leave 1.5s cubic-bezier(.6,0,.8,.4) forwards}@keyframes leave{to{transform:translate(-60px,260px) scale(2.6)}}
-@media(min-width:860px){.open>div{padding-top:3vh}}
+@media(min-width:860px){.yt.a h2{font-size:46px}.open>div{padding-top:3vh}}
 </style>
 <header class="open" id="open" data-fx="petals">
 <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -262,6 +262,34 @@ p{margin:0 0 1em;max-width:34ch}p:last-child{margin-bottom:0}
 </div><div class="nav"><button id="prev" aria-label="Previous memory">←</button><button id="next" aria-label="Next memory">→</button></div></section>
 
 <style>
+.year{height:380vh}.year>div{background:radial-gradient(circle at 50% 46%,#8a5a3a,#3a1d14 70%)}
+.frame{position:absolute;left:50%;top:58%;width:min(56vw,300px,37vh);aspect-ratio:9/16;translate:-50% -50%;scale:var(--s,1);background:#1b0d08;box-shadow:0 0 0 12px #efd6ae,0 0 calc(20px + var(--d)*110px) calc(var(--d)*34px) rgb(255 205 130/.7)}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.door{position:absolute;inset:0;background:linear-gradient(100deg,#4a281a,#2c150d);transform-origin:0 50%;transform:perspective(900px) rotateY(calc(var(--d)*-112deg));backface-visibility:visible}
+.door::before{content:'';position:absolute;inset:7% 13% 55%;border:3px solid #6b3f2a;border-radius:4px;box-shadow:0 calc(100% + 0px) 0 0 transparent}.door::after{content:'';position:absolute;inset:52% 13% 7%;border:3px solid #6b3f2a;border-radius:4px}
+.door i{position:absolute;right:6%;top:49%;width:14px;height:14px;border-radius:50%;background:#f0b93a;box-shadow:0 0 14px #f0b93a}.door b{position:absolute;left:0;right:0;top:19%;text-align:center;font:400 clamp(60px,18vw,92px)/1 Pinyon,cursive;color:#f0c564}
+.yt{position:absolute;left:24px;right:24px;text-align:center}.yt h2{margin:0}.yt.a{top:5vh}.yt.b{bottom:0;left:0;right:0;padding:120px 24px 13vh;background:linear-gradient(transparent,rgb(20 8 4/.88))}
+.poster{width:min(82vw,360px)!important;background:#bfe6cf;color:#23407f;padding:34px 26px 40px;text-align:center;rotate:-2deg;position:relative;box-shadow:0 22px 50px rgb(10 3 0/.45);font:700 clamp(38px,11vw,54px)/1.12 Caveat,cursive}.poster::before,.poster::after{content:'';position:absolute;top:-11px;width:58px;height:22px;background:rgb(240 205 80/.85)}.poster::before{left:-16px;rotate:-38deg}.poster::after{right:-16px;rotate:36deg}
+.poster div{clip-path:inset(-10% 0)}.js .poster div{clip-path:inset(-10% 100% -10% 0)}.js .in.poster div{animation:write 1.1s calc(.5s + var(--i)*.85s) linear forwards}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;max-width:560px!important}.four .v{border-width:6px;border-bottom-width:40px}.four .v>button{inset:0 0 -40px;font-size:19px}.four .v:nth-child(even){--r:2.5deg;margin-top:26px;margin-bottom:-26px}
+.one{position:absolute!important;width:92px!important;right:4%;top:40px;animation:float1 5s ease-in-out infinite alternate}@keyframes float1{from{transform:rotate(-7deg)}to{transform:translateY(-34px) rotate(8deg)}}
+</style>
+<section class="pin year" id="year" data-bg="#3a1d14" data-fx="none"><div>
+<div class="frame" id="frame"><video id="rv" muted loop playsinline preload="none" poster="v/yroom.jpg" data-src="v/yroom.mp4"></video><div class="door"><b>1</b><i></i></div></div>
+<div class="yt a"><p class="when" style="max-width:none">November 8, 2026</p><h2>One year later, I opened a door.</h2></div>
+<div class="yt b"><h2>And look what I walked into.</h2></div>
+</div></section>
+<section class="stop" data-bg="#6e1626" data-fx="gold" data-burst="1"><svg class="one" viewBox="0 0 92 170" aria-hidden="true"><defs><linearGradient id="foil" x1="0" x2="1"><stop offset="0" stop-color="#b8860f"/><stop offset=".35" stop-color="#ffe07a"/><stop offset=".6" stop-color="#e0a91f"/><stop offset="1" stop-color="#9c6d08"/></linearGradient></defs><path fill="url(#foil)" d="M48 6q18-2 18 16v84q22 0 22 13t-14 14H18q-14 0-14-14t24-13V52q-18 8-22-4t42-42z"/><path fill="none" stroke="#f6e2c6" stroke-width="1.5" d="M46 133q-8 14 0 36"/></svg>
+<div><h2 data-w>You did all of this for me.</h2>
+<p data-w>Rose petals all over the bed. A cake that said 365 days. A bottle waiting for us. A big golden number one.</p>
+<p data-w>You took charge of everything and set it all up yourself. The room was so beautiful, and I was so happy. I still smile when I watch these.</p>
+<p data-w>Even the gifts. We found the perfect ones for each other, because by then we knew each other that well.</p></div>
+<div class="four"><figure class="v" data-v="yher" data-c="you, that day" data-t="Virtue smiling in the anniversary room"></figure><figure class="v" data-v="yme" data-c="me, too happy" data-t="Prince dancing with his food"></figure><figure class="v" data-v="yhands" data-c="still playing" data-t="The two of us playing a hand game"></figure><figure class="v" data-v="ygold" data-c="my number one" data-t="Prince holding the golden number one balloon"></figure></div>
+<div style="margin-top:30px"><p data-w>And on the wall, in your own handwriting:</p></div>
+<div class="poster" role="img" aria-label="1 year down, forever to go!"><div style="--i:0">1 year</div><div style="--i:1">down,</div><div style="--i:2">forever</div><div style="--i:3">to go!!</div></div>
+<div><p class="hand" data-w>I still want the forever part.</p></div></section>
+
+<style>
 .cry{min-height:115vh;align-content:center}.pond{height:210px;position:relative}.pond b{position:absolute;left:50%;top:0;width:15px;height:15px;margin-left:-7px;border-radius:0 60% 60% 60%;background:#ffe9c2;rotate:45deg;animation:tear 3.4s cubic-bezier(.6,0,.9,.6) infinite}@keyframes tear{0%{translate:0 -30px;opacity:0}20%{opacity:1}48%{translate:0 150px;opacity:1}49%,100%{translate:0 150px;opacity:0}}
 .pond i{position:absolute;left:50%;top:158px;width:300px;height:60px;margin:-30px -150px;border:2px solid #ffd489;border-radius:50%;opacity:0;animation:rip 3.4s calc(1.6s + var(--i)*.3s) ease-out infinite}@keyframes rip{0%{transform:scale(.04);opacity:.95}70%,100%{transform:scale(1);opacity:0}}
 </style>
@@ -350,15 +378,16 @@ all$('.v').forEach(f=>{const n=f.dataset.v;
   v.addEventListener('volumechange',()=>{s.textContent=v.muted?f.dataset.c:'sound is on';duck()});
   f.querySelector('button').onclick=()=>{load(v);if(v.paused||v.muted){v.muted=false;clips.forEach(c=>{if(c!==v)c.muted=true});if(!v.paused)v.currentTime=0;v.play().catch(()=>{})}else v.muted=true}});
 function load(v){if(!v.src)v.src=v.dataset.src}
+const rv=$('rv');rv.muted=true;clips.push(rv);
 const see=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!calm&&!$('box').open){load(v);v.play().catch(()=>{})}}else{v.pause();v.muted=true}}),{threshold:.4});clips.forEach(v=>see.observe(v));
 /* entrances */
 const come=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');come.unobserve(t)}),{rootMargin:'0px 0px -20% 0px'});
-all$('main .stop>*,.reel,.end,.all').forEach(e=>{if(!e.matches('.ball,.waves'))come.observe(e)});
+all$('main .stop>*,.reel,.end,.all').forEach(e=>{if(!e.matches('.ball,.waves,.one'))come.observe(e)});
 /* particles */
 const cv=$('fx'),c=cv.getContext('2d');let W,H,D,ps=[],mode='petals';
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}size();addEventListener('resize',size);
 const mote=(a)=>{const k=document.createElement('canvas');k.width=k.height=64;const g=k.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,248,225,1)');r.addColorStop(.2,a+'.8)');r.addColorStop(1,a+'0)');g.fillStyle=r;g.fillRect(0,0,64,64);return k},gold=mote('rgba(255,205,125,');
-const kinds={petals:20,motes:20,confetti:16,green:16,bubbles:20,fire:22,none:0},col={petals:['#e03a50','#f27a88','#b51f38','#f7b9a8'],confetti:['#e03a50','#e0a261','#f6e2c6','#f0b93a'],green:['#17834b','#ffffff','#8f9653','#f0b93a']};
+const kinds={petals:20,motes:20,confetti:16,green:16,gold:18,bubbles:20,fire:22,none:0},col={petals:['#e03a50','#f27a88','#b51f38','#f7b9a8'],confetti:['#e03a50','#e0a261','#f6e2c6','#f0b93a'],gold:['#f0b93a','#ffe07a','#e03a50','#fdf1de'],green:['#17834b','#ffffff','#8f9653','#f0b93a']};
 function born(k,top){const up=k==='bubbles'||k==='motes'||k==='fire';return{k,x:R(0,W),y:top?(up?H+20:-20):R(0,H),s:k==='petals'?R(7,13):k==='fire'?R(9,22):k==='motes'?R(6,18):R(5,9),vx:R(-.25,.25),vy:up?-R(.2,k==='bubbles'?1.3:.5):R(.5,1.25),a:R(0,6.3),va:R(-.03,.03),t:R(0,99),c:(col[k]||['#fff'])[Math.random()*4|0],o:0}}
 function burst(x,y,k,n=46){if(calm)return;for(let i=0;i<n;i++){const a=R(0,6.3),v=R(2,9);ps.push({...born(k),x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3.5,o:1,b:1,life:R(70,130)})}}
 function heart(s){c.beginPath();c.moveTo(0,s*.7);c.bezierCurveTo(-s*1.5,-s*.3,-s*.8,-s*1.3,0,-s*.5);c.bezierCurveTo(s*.8,-s*1.3,s*1.5,-s*.3,0,s*.7);c.fill()}
@@ -368,13 +397,14 @@ function draw(p){c.save();c.translate(p.x,p.y);c.globalAlpha=p.o;
   else{c.fillStyle=p.c;c.rotate(p.a);if(p.k==='heart')heart(p.s);else if(p.k==='petals'){c.scale(1,.35+.65*Math.abs(Math.cos(p.t*.03)));c.beginPath();c.moveTo(0,-p.s);c.bezierCurveTo(p.s,-p.s*.7,p.s*.8,p.s*.8,0,p.s);c.bezierCurveTo(-p.s*.8,p.s*.8,-p.s,-p.s*.7,0,-p.s);c.fill()}else{c.scale(1,Math.cos(p.t*.08));c.fillRect(-p.s*.6,-p.s*.35,p.s*1.2,p.s*.7)}}
   c.restore()}
 /* scroll-driven scenes */
-const secs=all$('[data-fx]'),pins=all$('.pin'),ticks=all$('.tick'),lines=all$('.cling .t'),s1=document.querySelector('.say1'),s2=document.querySelector('.say2');let cur,clung=0;
+const secs=all$('[data-fx]'),pins=all$('.pin'),ticks=all$('.tick'),lines=all$('.cling .t'),s1=document.querySelector('.say1'),s2=document.querySelector('.say2'),ya=document.querySelector('.yt.a'),yb=document.querySelector('.yt.b');let cur,clung=0;
 const band=(p,a,b,f=.05)=>cl(Math.min((p-a)/f,(b-p)/f)),show=(e,o)=>{e.style.opacity=o;e.style.transform=`translateY(${(1-o)*22}px)`;e.style.visibility=o?'visible':'hidden'};
 function scene(){
   const mid=H*.55;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid&&s!==cur){cur=s;mode=s.dataset.fx;$('bg').style.backgroundColor=s.dataset.bg||'#3a1a12';if(s.dataset.burst&&!s.done){s.done=1;setTimeout(()=>{burst(W*.2,H*.5,s.dataset.fx);burst(W*.8,H*.5,s.dataset.fx)},700)}}}
   for(const s of pins){const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)continue;const p=cl(-r.top/(r.height-H));
     if(s.id==='wait'){s.style.setProperty('--p',cl((p-.08)/.7));[[-1,.2],[.2,.4],[.4,.6],[.6,.8],[.8,2]].forEach(([a,b],i)=>show(ticks[i],band(p,a,b)))}
     if(s.id==='calls'){s.style.setProperty('--p',cl((p-.12)/.6));show(s1,band(p,-1,.42));show(s2,band(p,.5,2))}
+    if(s.id==='year'){const f=$('frame'),w=f.offsetWidth,h=f.offsetHeight,full=W>H?H/h:Math.max(W/w,H/h),z=cl((p-.46)/.28),e=z*z*(3-2*z);const d=cl((p-.16)/.34);if(d>0&&!s.was&&rv.readyState)rv.currentTime=0;s.was=d>0;s.style.setProperty('--d',d);f.style.setProperty('--s',1+(full-1)*e);f.style.top=58-8*e+'%';show(ya,band(p,-1,.42));show(yb,band(p,.7,2,.07))}
     if(s.id==='cling'){const k=cl((p-.1)/.62);s.style.setProperty('--k',k);[[-1,.24],[.24,.44],[.44,.7]].forEach(([a,b],i)=>show(lines[i],band(p,a,b)));const q=cl((p-.72)/.14);$('cl').style.opacity=q;$('cl').style.letterSpacing=(1-q)*.5+'em';if(q>.9&&!clung){clung=1;burst(W/2,H*.6,'heart',60)}if(q<.1)clung=0}}
   tilt()}
 const row=$('row');function tilt(){const m=innerWidth/2;for(const a of row.children){const r=a.offsetLeft+a.offsetWidth/2-row.scrollLeft-m-(row.offsetLeft||0),x=cl(r/320,-1.4,1.4);a.style.setProperty('--ry',-x*32+'deg');a.style.setProperty('--sc',1-Math.abs(x)*.14);a.style.setProperty('--op',1-Math.abs(x)*.4)}}
@@ -395,7 +425,7 @@ const openIt=()=>{if($('letter').classList.contains('opened'))return;$('letter')
 $('env').onclick=openIt;once($('env'),()=>setTimeout(openIt,calm?0:900),{rootMargin:'0px 0px -50% 0px'});
 /* row, gallery */
 const step=d=>row.scrollBy({left:d*290,behavior:calm?'auto':'smooth'});$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);row.addEventListener('keydown',e=>{if(/Arrow(Left|Right)/.test(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
-const list=[['car','The car, November 8'],['chicken','Chicken Republic, day one'],['abula',"Valentine's Day"],['six','Six months'],['cds','Straight from CDS'],['dance','Two hours in your house'],['pool1','The pool'],['pool2','Still laughing'],['park','The park'],['shades','Red hair, red glasses'],['ball','Basketball day'],['dress','Nowhere else to be']],box=$('box'),full=$('full');
+const list=[['car','The car, November 8'],['chicken','Chicken Republic, day one'],['abula',"Valentine's Day"],['six','Six months'],['cds','Straight from CDS'],['dance','Two hours in your house'],['pool1','The pool'],['pool2','Still laughing'],['park','The park'],['shades','Red hair, red glasses'],['ball','Basketball day'],['dress','Nowhere else to be'],['yroom','What I walked into'],['yher','One year, your smile'],['yme','My happy dance'],['yhands','Still playing'],['ygold','The golden one']],box=$('box'),full=$('full');
 $('grid').innerHTML=list.map(([n,t],i)=>`<button data-n="${n}" style="--r:${[-2.5,1.8,-1.2,2.6][i%4]}deg"><img loading="lazy" src="v/f-${n}.jpg" alt=""><span>${t}</span></button>`).join('');
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;clips.forEach(v=>{v.pause();v.muted=true});full.src=`v/f-${b.dataset.n}.mp4`;box.showModal();duck();full.play().catch(()=>{})};
 $('shut').onclick=()=>box.close();box.addEventListener('close',()=>{full.pause();full.removeAttribute('src');full.load();duck()});box.onclick=e=>{if(e.target===box)box.close()};
